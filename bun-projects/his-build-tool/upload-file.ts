@@ -2,7 +2,7 @@ async function uploadFileWithFetch(pathname: string) {
   const bunfile = Bun.file(pathname)
 
   const formData = new FormData()
-  formData.append('file', bunfile, '123')
+  formData.append('file', bunfile, '123.txt')
   // formData.append('md5', 'hello')
 
   const res = await fetch('http://localhost:8080/file/upload?md5=1w23', {
@@ -17,7 +17,7 @@ async function uploadFileWithFetch(pathname: string) {
 }
 
 async function main() {
-  await uploadFileWithFetch('/Users/hwz/Downloads/index.ts')
+  await uploadFileWithFetch('index.ts')
 }
 
 main()
