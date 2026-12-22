@@ -3,13 +3,14 @@
   "module": "index.ts",
   "type": "module",
   "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "build": "bun compile --trim --compile-autoload-dotenv --outfile=cx index.ts"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^5"
-  },
-  "scripts": {
-    "build": "bun build --compile --outfile=cx index.ts"
+    "typescript": "^7.1.2"
   }
 }

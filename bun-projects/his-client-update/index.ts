@@ -55,7 +55,7 @@ function getConfigFilePaths(org: string) {
 
   const glob = new Bun.Glob(`app/{${pattern}}/update.xml`)
 
-  let filePaths = Array.from(glob.scanSync())
+  const filePaths = Array.from(glob.scanSync())
   if (filePaths.length === 0) {
     throw new Error('not found update file')
   }
