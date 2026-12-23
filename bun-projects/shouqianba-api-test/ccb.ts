@@ -1,87 +1,87 @@
-import type { PayMessage, PayRequestVo, PayUrlDto } from './shouqianba'
-import { md5 } from './utils'
+import type { PayMessage, PayRequestVo, PayUrlDto } from "./shouqianba";
+import { md5 } from "./utils";
 
 type Type1 = {
-  SUCCESS: string
-  PAYURL: string
-}
+  SUCCESS: string;
+  PAYURL: string;
+};
 
 type Type2 = {
-  SUCCESS: string
-  QRURL: string
-}
+  SUCCESS: string;
+  QRURL: string;
+};
 
 type OrderDto = {
-  MERCHANTID: string
-  BRANCHID: string
-  POSID: string
-  ORDERID: string
-  ORDERDATE: string
-  ACCDATE: string
-  AMOUNT: string
-  STATUSCODE: string
-  STATUS: string
-  REFUND: string
-  SIGN: string
-}
+  MERCHANTID: string;
+  BRANCHID: string;
+  POSID: string;
+  ORDERID: string;
+  ORDERDATE: string;
+  ACCDATE: string;
+  AMOUNT: string;
+  STATUSCODE: string;
+  STATUS: string;
+  REFUND: string;
+  SIGN: string;
+};
 
 type ApiResult = {
   DOCUMENT: {
-    RETURN_CODE: string
-    RETURN_MSG: string
-    CURPAGE: string
-    PAGECOUNT: string
-    TOTAL: string
-    PAYAMOUNT: string
-    REFUNDAMOUNT: string
-    QUERYORDER: OrderDto
-  }
-}
+    RETURN_CODE: string;
+    RETURN_MSG: string;
+    CURPAGE: string;
+    PAGECOUNT: string;
+    TOTAL: string;
+    PAYAMOUNT: string;
+    REFUNDAMOUNT: string;
+    QUERYORDER: OrderDto;
+  };
+};
 
-const bankURL = 'https://ibsbjstar.ccb.com.cn/CCBIS/ccbMain'
+const bankURL = "https://ibsbjstar.ccb.com.cn/CCBIS/ccbMain";
 
 export async function createOrder(vo: PayRequestVo): Promise<PayUrlDto> {
-  const MERCHANTID = '105000080712132'
-  const POSID = '106207557'
-  const BRANCHID = '520000000'
-  const ORDERID = vo.payMerTranNo
-  const PAYMENT = vo.totalAmount
-  const CURCODE = '01'
-  const TXCODE = '530550'
-  const REMARK1 = ''
-  const REMARK2 = ''
-  const RETURNTYPE = '3'
-  const TIMEOUT = ''
-  const PUB32TR2 = '8989ace4ee9afb04569cf01b020111'
+  const MERCHANTID = "105000080712132";
+  const POSID = "106207557";
+  const BRANCHID = "520000000";
+  const ORDERID = vo.payMerTranNo;
+  const PAYMENT = vo.totalAmount;
+  const CURCODE = "01";
+  const TXCODE = "530550";
+  const REMARK1 = "";
+  const REMARK2 = "";
+  const RETURNTYPE = "3";
+  const TIMEOUT = "";
+  const PUB32TR2 = "8989ace4ee9afb04569cf01b020111";
 
   const param =
-    'MERCHANTID=' +
+    "MERCHANTID=" +
     MERCHANTID +
-    '&POSID=' +
+    "&POSID=" +
     POSID +
-    '&BRANCHID=' +
+    "&BRANCHID=" +
     BRANCHID +
-    '&ORDERID=' +
+    "&ORDERID=" +
     ORDERID +
-    '&PAYMENT=' +
+    "&PAYMENT=" +
     PAYMENT +
-    '&CURCODE=' +
+    "&CURCODE=" +
     CURCODE +
-    '&TXCODE=' +
+    "&TXCODE=" +
     TXCODE +
-    '&REMARK1=' +
+    "&REMARK1=" +
     REMARK1 +
-    '&REMARK2=' +
+    "&REMARK2=" +
     REMARK2 +
-    '&RETURNTYPE=' +
+    "&RETURNTYPE=" +
     RETURNTYPE +
-    '&TIMEOUT=' +
+    "&TIMEOUT=" +
     TIMEOUT +
-    '&PUB=' +
-    PUB32TR2
+    "&PUB=" +
+    PUB32TR2;
 
   const payload = new URLSearchParams({
-    CCB_IBSVersion: 'V6',
+    CCB_IBSVersion: "V6",
     MERCHANTID: MERCHANTID,
     BRANCHID: BRANCHID,
     POSID: POSID,
@@ -94,83 +94,83 @@ export async function createOrder(vo: PayRequestVo): Promise<PayUrlDto> {
     RETURNTYPE: RETURNTYPE,
     TIMEOUT: TIMEOUT,
     MAC: md5(param),
-  })
+  });
 
   const resp = await fetch(bankURL, {
-    method: 'POST',
+    method: "POST",
     body: payload,
-  })
+  });
 
-  const result = (await resp.json()) as Type1
-  if (result.SUCCESS !== 'true') {
-    throw new Error('err api1')
+  const result = (await resp.json()) as Type1;
+  if (result.SUCCESS !== "true") {
+    throw new Error("err api1");
   }
 
-  const resp2 = await fetch(result.PAYURL)
-  const a = (await resp2.json()) as Type2
-  if (a.SUCCESS !== 'true') {
-    throw new Error('err api2')
+  const resp2 = await fetch(result.PAYURL);
+  const a = (await resp2.json()) as Type2;
+  if (a.SUCCESS !== "true") {
+    throw new Error("err api2");
   }
 
-  const qr_url = decodeURIComponent(a.QRURL)
+  const qr_url = decodeURIComponent(a.QRURL);
   return {
     payMerTranNo: ORDERID,
     displayCodeText: qr_url,
-  }
+  };
 }
 
 export async function queryOrder(orderId: string): Promise<PayMessage> {
-  const MERCHANTID = '105000080712132'
-  const BRANCHID = '520000000'
-  const POSID = '106207557'
-  const ORDERDATE = ''
-  const BEGORDERTIME = ''
-  const ENDORDERTIME = ''
-  const BEGORDERID = ''
-  const ENDORDERID = ''
-  const QUPWD = 'Aa1818'
-  const TXCODE = '410408'
-  const SEL_TYPE = '3'
-  const OPERATOR = '001'
+  const MERCHANTID = "105000080712132";
+  const BRANCHID = "520000000";
+  const POSID = "106207557";
+  const ORDERDATE = "";
+  const BEGORDERTIME = "";
+  const ENDORDERTIME = "";
+  const BEGORDERID = "";
+  const ENDORDERID = "";
+  const QUPWD = "Aa1818";
+  const TXCODE = "410408";
+  const SEL_TYPE = "3";
+  const OPERATOR = "001";
 
-  const TYPE = '0'
-  const KIND = '1'
-  const STATUS = '3'
-  const ORDERID = orderId
-  const PAGE = '1'
-  const CHANNEL = ''
+  const TYPE = "0";
+  const KIND = "1";
+  const STATUS = "3";
+  const ORDERID = orderId;
+  const PAGE = "1";
+  const CHANNEL = "";
 
   const param =
-    'MERCHANTID=' +
+    "MERCHANTID=" +
     MERCHANTID +
-    '&BRANCHID=' +
+    "&BRANCHID=" +
     BRANCHID +
-    '&POSID=' +
+    "&POSID=" +
     POSID +
-    '&ORDERDATE=' +
+    "&ORDERDATE=" +
     ORDERDATE +
-    '&BEGORDERTIME=' +
+    "&BEGORDERTIME=" +
     BEGORDERTIME +
-    '&ENDORDERTIME=' +
+    "&ENDORDERTIME=" +
     ENDORDERTIME +
-    '&ORDERID=' +
+    "&ORDERID=" +
     ORDERID +
-    '&QUPWD=&TXCODE=' +
+    "&QUPWD=&TXCODE=" +
     TXCODE +
-    '&TYPE=' +
+    "&TYPE=" +
     TYPE +
-    '&KIND=' +
+    "&KIND=" +
     KIND +
-    '&STATUS=' +
+    "&STATUS=" +
     STATUS +
-    '&SEL_TYPE=' +
+    "&SEL_TYPE=" +
     SEL_TYPE +
-    '&PAGE=' +
+    "&PAGE=" +
     PAGE +
-    '&OPERATOR=' +
+    "&OPERATOR=" +
     OPERATOR +
-    '&CHANNEL=' +
-    CHANNEL
+    "&CHANNEL=" +
+    CHANNEL;
 
   const payload = new URLSearchParams({
     MERCHANTID: MERCHANTID,
@@ -192,32 +192,32 @@ export async function queryOrder(orderId: string): Promise<PayMessage> {
     SEL_TYPE: SEL_TYPE,
     OPERATOR: OPERATOR,
     MAC: md5(param),
-  })
+  });
 
   const resp = await fetch(bankURL, {
-    method: 'POST',
+    method: "POST",
     body: payload,
-  })
+  });
 
-  const resultXml = await resp.text()
-  const apiResult = Bun.XML.parse(resultXml.trim()) as ApiResult
+  const resultXml = await resp.text();
+  const apiResult = Bun.XML.parse(resultXml.trim()) as ApiResult;
 
   const msg: PayMessage = {
-    merTranNo: '',
-    finalTime: '',
-    tranState: 'Unknown',
-    totalAmount: '',
-    buyerPayAmount: '',
+    merTranNo: "",
+    finalTime: "",
+    tranState: "Unknown",
+    totalAmount: "",
+    buyerPayAmount: "",
+  };
+
+  if (apiResult.DOCUMENT.QUERYORDER?.STATUSCODE !== "1") {
+    return msg;
   }
 
-  if (apiResult.DOCUMENT.QUERYORDER?.STATUSCODE !== '1') {
-    return msg
-  }
+  const order = apiResult.DOCUMENT.QUERYORDER;
 
-  const order = apiResult.DOCUMENT.QUERYORDER
-
-  msg.merTranNo = order.ORDERID
-  msg.tranState = 'PAIED'
-  msg.buyerPayAmount = msg.totalAmount = order.AMOUNT
-  return msg
+  msg.merTranNo = order.ORDERID;
+  msg.tranState = "PAIED";
+  msg.buyerPayAmount = msg.totalAmount = order.AMOUNT;
+  return msg;
 }
