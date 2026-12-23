@@ -1,21 +1,25 @@
 @baseUrl = http://localhost:3001
 # @baseUrl = http://his.njbsbdf.com:10011/api/v2/payment2
 
-POST {{baseUrl}}/shouqianba-pay/request HTTP/1.1
+POST {{baseUrl}}/bocom-pay/request HTTP/1.1
 Content-Type: application/json
 
 {
-  "payMerTranNo": "test_njfs_239393900846534",
+  "payMerTranNo": "GYQZFS_1_20855_160623180897777",
   "totalAmount": "0.01"
 }
 
 ###
 
-GET {{baseUrl}}/shouqianba-pay/check?payMerTranNo=test_njfs_239393900845 HTTP/1.1
+GET {{baseUrl}}/bocom-pay/check?payMerTranNo=test_njfs_239393900845 HTTP/1.1
 
 ###
 
-POST {{baseUrl}}/shouqianba-pay/msg-notify HTTP/1.1
+GET {{baseUrl}}/ccb-pay/msg-notify?POSID=106207557&BRANCHID=520000000&ORDERID=gzbdf_2026101238775578&PAYMENT=0.01&CURCODE=01&REMARK1=&REMARK2=&ACC_TYPE=WX&SUCCESS=Y&ACCDATE=20261012&SIGN=4bb73ef1a86befcadfe91a8d90a28d3bc8cc816758740034cbafa6addb2aee501c57d7940211240d4a0931cd48e36892a8676b6cbb93e45645b6d1d5c0f0101e120d0c5b711bf76149a5678b5d17b64fc75d8c49f6d29bde78e7ed2234a4bd8caecaf5aa4e7e77cf483515a366e54fb63462ae314e21632c5763c49311e9c3d5
+
+###
+
+POST {{baseUrl}}/bocom-pay/msg-notify HTTP/1.1
 Content-Type: application/json
 
 {

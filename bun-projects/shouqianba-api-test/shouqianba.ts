@@ -10,7 +10,7 @@ const baseUrl = 'https://vsi-api.shouqianba.com'
 const terminal_sn = '100131870058381227'
 const terminal_key = '34d162f2d635445dfb848a13a500944b'
 
-const notify_url = 'http://his.njbsbdf.com:10011/api/v2/payment2/shouqianba-pay/msg-notify'
+const notify_url = 'http://his.njbsbdf.com:10011/api/v2/payment/bocom-pay/msg-notify'
 
 type QRCode = {
   qr_code: string
@@ -62,12 +62,12 @@ export type PayRequestVo = {
   totalAmount: string
 }
 
-type PayUrlDto = {
+export type PayUrlDto = {
   payMerTranNo: string
   displayCodeText: string
 }
 
-type PayMessage = {
+export type PayMessage = {
   merTranNo: string
   finalTime: string
   tranState: string
@@ -76,7 +76,7 @@ type PayMessage = {
 }
 
 export function toMessage(data?: OrderDetail): PayMessage {
-  let msg: PayMessage = {
+  const msg: PayMessage = {
     merTranNo: '',
     finalTime: '',
     tranState: 'Unknown',
@@ -88,16 +88,11 @@ export function toMessage(data?: OrderDetail): PayMessage {
     return msg
   }
 
-  const { client_sn, finish_time, total_amount } = data
+  const { client_sn, total_amount } = data
 
   msg.merTranNo = client_sn
-  msg.finalTime = new Date(parseInt(finish_time))
-    .toISOString()
-    .substring(0, 19)
-    .replaceAll(/[-T:]/g, '')
   msg.tranState = 'PAIED'
   msg.buyerPayAmount = msg.totalAmount = (parseFloat(total_amount) / 100).toFixed(2)
-
   return msg
 }
 

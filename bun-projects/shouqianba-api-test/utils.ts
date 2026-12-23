@@ -10,5 +10,5 @@ export function sign(payload: string, sn: string) {
 }
 
 export function log(...data: any[]) {
-  console.log(new Date(), ...data)
+  console.log(new Date().toLocaleString(), ...data)
 }

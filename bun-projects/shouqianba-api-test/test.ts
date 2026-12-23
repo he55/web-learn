@@ -1,4 +1,7 @@
-import { queryOrder } from './pay'
+import { createOrder } from './ccb'
 
-const result = await queryOrder('test_2393939002')
+const result = await createOrder({
+  payMerTranNo: 'gzbdf_2026101238775578',
+  totalAmount: '0.01',
+})
 console.log(result)
