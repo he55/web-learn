@@ -1,0 +1,20 @@
+{
+  "name": "sound2text",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "build": "bun compile --trim --compile-autoload-dotenv"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/mssql": "^12.3.2"
+  },
+  "peerDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "mssql": "^12.8.9"
+  }
+}
