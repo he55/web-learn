@@ -82,7 +82,11 @@ async function package_cmd(args: string[]) {
       return
     }
 
-    const data = uploads.contents.map((x) => ({ date: x.lastModified, name: x.key, size: x.size }))
+    const data = uploads.contents.map((x) => ({
+      date: new Date(x.lastModified!).toLocaleString(),
+      name: x.key,
+      size: x.size,
+    }))
     console.log(inspect.table(data))
   } else {
     help()
