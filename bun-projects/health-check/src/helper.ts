@@ -92,7 +92,7 @@ export function sendTcp2(url: string) {
     }
   );
 
-  socket.on("data", (data) => {
+  socket.on("data", (data: Buffer) => {
     udata.receivedBytes += data.length;
     udata.buffers.push(data);
 
