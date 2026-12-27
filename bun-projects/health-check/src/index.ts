@@ -29,7 +29,7 @@ async function func() {
         console.error(
           new Date().toLocaleString("zh"),
           config.name,
-          error.message
+          error.message,
         );
       } else {
         console.error(new Date().toLocaleString("zh"), config.name, error);

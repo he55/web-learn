@@ -1,7 +1,6 @@
 import { sendTcp2 } from "./helper";
 
-console.log('send tcp');
+console.log("send tcp");
 
-const val = await sendTcp2('his.njbsbdf.com:908')
+const val = await sendTcp2("his.njbsbdf.com:908");
 console.log(val);
-

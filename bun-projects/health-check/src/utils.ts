@@ -10,7 +10,7 @@ function decodeLength(buffer: Uint8Array, offset = 0) {
     const idx = offset + i;
     if (idx >= end) {
       throw new RangeError(
-        "buffer ended before length varint was fully decoded"
+        "buffer ended before length varint was fully decoded",
       );
     }
     const byte = buffer[idx]!;
