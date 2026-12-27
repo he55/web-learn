@@ -44,7 +44,7 @@ async function package_cmd(args: string[]) {
     }
 
     const data = uploads.contents.map((x) => ({
-      date: x.lastModified,
+      date: new Date(x.lastModified!).toLocaleString(),
       name: x.key,
       size: x.size,
     }));
