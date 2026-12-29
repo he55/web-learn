@@ -1,7 +1,11 @@
-import { gunzipSync } from "node:zlib";
+import { gunzipSync } from "bun";
 
-const file = Bun.file("his-service.log.2026-11-13.0.gz");
+const file = Bun.file("log.gz");
 const buf = await file.arrayBuffer();
-const data = gunzipSync(buf);
-const text = data.toString("utf-8");
+
+const buf2 = gunzipSync(buf);
+
+const dec = new TextDecoder();
+const text = dec.decode(buf2);
+
 console.log(text);
